@@ -1,33 +1,17 @@
-
-
 # Campus Connect
-site link : https://campus-connect-neo4j.onrender.com *(live demo on Render's free tier, which can take about a minute to wake up. The **Campus graph** page, https://campus-connect-neo4j.onrender.com/graph, is backed by a Neo4j Aura Free database: log in, open Campus graph and press "Sync graph" if the page is empty. It uses the demo and sample accounts only. Run it locally for the full project.)*
 
-> **DA3: Neo4j graph database.** This branch (`da3-neo4j-graph`) extends the project with **Neo4j**: SQLite stays the
-> system of record, and a graph copy of the relationship data powers the **Campus graph** page (connections, people
-> you may know, shortest path, recommendations). Everything for DA3 is in this repository:
-> the report **[DA3_Report_Final.pdf](DA3_Report_Final.pdf)** (screenshots in `report screenshots/`), the write-up
-> **[DA3.md](DA3.md)**, the Neo4j code in `src/graph/`, and the graph itself plus every Cypher query of the report in
-> **[`neo4j/`](neo4j/)**. Quick start: `npm start` runs the app (SQLite, no setup). The graph page also needs Neo4j,
-> see [DA3 — Neo4j graph database](#da3--neo4j-graph-database).
+**One network for campus life.** A social and academic platform where students and faculty share study material, form academic groups, post to a feed, message each other, run clubs, communities and events, team up on projects and help each other out.
 
-A campus **social + academic networking platform** — students, faculty, academic
-groups, study material, a social feed, communities, clubs, projects, peer help
-and campus services in one app.
+**Live demo:** https://campus-connect-neo4j.onrender.com (free tier: allow about a minute to wake up; sign in with a [test account](#test-accounts))
 
-Built on the **finalized DA1 relational design (36 relations)**. Table names,
-columns, primary keys, foreign keys and UNIQUE/alternate keys are preserved
-exactly. Seven small **additive** changes were made for features the brief asks
-for that the base schema could not express — see [Schema extensions](#schema-extensions).
+## Highlights
 
-> **Build status: complete.** Every module from the brief is implemented with
-> working create / read / update / join / respond flows — auth, profile, the
-> academic module (incl. faculty study-material upload), academic groups with
-> auto-allocation, the social feed, direct + group messaging, communities,
-> clubs, events, projects & co-work, requests / peer-help / carpool, a personal
-> file vault, notifications, search, the dashboard, a staff moderation console
-> and a staff audit-log viewer. All 36 relations are used. Tested end-to-end
-> (see [Verification](#verification-this-build)).
+- **Complete feature set:** auth and profiles, academic module with faculty study-material upload, academic groups with auto-allocation, social feed, direct and group messaging, communities, clubs, events, projects and co-work, peer help and carpool, a personal file vault, notifications, search, a dashboard, a staff moderation console and an audit-log viewer.
+- **Solid relational core:** built on a 36-relation SQLite design, with every relation in use and keys preserved exactly.
+- **Graph layer:** a Neo4j copy of the relationship data powers the **Campus graph** page: connections, people you may know, shortest paths and recommendations.
+- **Zero-setup run:** Node's built-in `node:sqlite`, server-rendered EJS views, no build step. The app creates and seeds its own database on first start and works with JavaScript disabled.
+
+> **Coursework note.** Built as a database systems project: the DA1 relational design (36 relations) plus seven additive [schema extensions](#schema-extensions), and the DA3 Neo4j extension. The DA3 report is **[DA3_Report_Final.pdf](DA3_Report_Final.pdf)** (write-up in **[DA3.md](DA3.md)**, Neo4j code in `src/graph/`, graph and Cypher queries in **[`neo4j/`](neo4j/)**). For the graph page, see [DA3 — Neo4j graph database](#da3--neo4j-graph-database). Tested end-to-end; see [Verification](#verification-this-build).
 
 ---
 
@@ -48,7 +32,7 @@ No build tools and no bundler. The app itself needs no external service; the onl
 ## Run it
 
 ```bash
-git clone --branch da3-neo4j-graph https://github.com/aayushbhardwaj2506/CAMPUS-CONNECT.git
+git clone https://github.com/aayushbhardwaj2506/CAMPUS-CONNECT.git
 cd CAMPUS-CONNECT
 npm install      # optional: node_modules is already included in the repository
 npm start
