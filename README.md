@@ -52,6 +52,7 @@ Other scripts:
 | script | what it does |
 |---|---|
 | `npm start` | run the app (auto-creates + auto-seeds an empty DB) |
+| `npm test` | smoke tests on a temporary database (the committed `campus_connect.db` is not touched) |
 | `npm run dev` | same, with `--watch` auto-restart |
 | `npm run init-db` | create the schema only, no data |
 | `npm run seed` | wipe every table and reload the demo data (transactional) |
