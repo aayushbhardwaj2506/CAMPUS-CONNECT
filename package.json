@@ -22,6 +22,7 @@
     "sql": "node --experimental-sqlite --disable-warning=ExperimentalWarning src/scripts/sql.js",
     "sqlite:demo": "node --experimental-sqlite --disable-warning=ExperimentalWarning src/scripts/sqlite-demo.js",
     "graph:demo": "node --experimental-sqlite --disable-warning=ExperimentalWarning src/graph/demo-crud.js",
+    "test": "node --experimental-sqlite --disable-warning=ExperimentalWarning --test --test-force-exit",
     "reset-db":"node --experimental-sqlite --disable-warning=ExperimentalWarning src/scripts/reset-db.js"
   },
   "dependencies": {
